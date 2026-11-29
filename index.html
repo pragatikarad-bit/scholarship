@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>इयत्ता चौथी स्कॉलरशिप परीक्षा - 1v1 लाईव्ह युद्ध</title>
+    <!-- Google AdSense Verification Script -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4385094162469874" crossorigin="anonymous"></script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -192,7 +194,7 @@
                 <p class="text-xs text-indigo-500 font-semibold pt-2">पुढील प्रश्न लवकरच सुरू होईल...</p>
             </div>
 
-            <!-- Final Match Result + Report Generating Banner + 1-Minute Advertisement Section -->
+            <!-- Final Match Result + Report Generating Banner + 1-Minute Exclusive Ad Slot -->
             <div id="result-box" class="hidden text-center py-4 space-y-4 animate-pop">
                 <div id="winner-banner" class="text-2xl font-black"></div>
                 <p id="final-score-text" class="text-gray-600 font-medium text-sm"></p>
@@ -204,20 +206,15 @@
                     <span id="report-status-text" class="text-xs sm:text-sm font-bold">📊 रिपोर्ट जनरेट होत आहे, कृपया प्रतीक्षा करा...</span>
                 </div>
 
-                <!-- 1-Minute Sponsored Ad Box -->
-                <div id="post-quiz-ad-box" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5 shadow-inner">
+                <!-- 1-Minute Sponsored Ad Box (Shown ONLY during the 60s window after test completion, then removed) -->
+                <div id="post-quiz-ad-box" class="hidden bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5 shadow-inner">
                     <div class="flex justify-between items-center text-xs font-bold text-amber-800">
                         <span class="bg-amber-200/80 px-2 py-0.5 rounded uppercase tracking-wider">📢 जाहिरात (Sponsored Ad)</span>
                         <span id="ad-timer-label" class="text-rose-600 font-extrabold">⏳ 60s</span>
                     </div>
                     
-                    <!-- Replace the inner content of #ad-slot-container with your Google AdSense script or custom banner image -->
-                    <div id="ad-slot-container" class="bg-white rounded-xl border border-amber-100 p-4 min-h-[140px] flex flex-col items-center justify-center space-y-2 shadow-sm">
-                        <div class="text-3xl">📚🎓</div>
-                        <h4 class="font-bold text-gray-800 text-sm sm:text-base">इयत्ता चौथी स्कॉलरशिप विशेष सराव संच!</h4>
-                        <p class="text-xs text-gray-500 leading-relaxed">गणित, बुद्धिमत्ता आणि मराठी व्याकरणाच्या सखोल मार्गदर्शनासाठी आमच्या मोफत अभ्यास मालेत सहभागी व्हा.</p>
-                        <span class="inline-block text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">मोफत अभ्यास साहित्य उपलब्ध</span>
-                    </div>
+                    <!-- Dynamic AdSense Slot Container (Injected only for 60 seconds when test finishes) -->
+                    <div id="ad-slot-container" class="bg-white rounded-xl border border-amber-100 p-3 min-h-[150px] flex flex-col items-center justify-center overflow-hidden shadow-sm"></div>
 
                     <!-- Progress bar for 1-minute ad -->
                     <div class="w-full bg-amber-200/60 h-1.5 rounded-full overflow-hidden">
@@ -239,6 +236,8 @@
         import { getDatabase, ref, set, update, get, onValue, remove, onDisconnect } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const GEMINI_API_KEY = ""; 
+        // Paste your AdSense Display Ad Unit Slot ID below after creating it in AdSense -> Ads -> By ad unit:
+        const ADSENSE_SLOT_ID = "YOUR_AD_SLOT_ID"; 
 
         const firebaseConfig = {
             apiKey: "AIzaSyC3zMznNWJn0PtWIheccRqLMEQEfHRYzU8",
@@ -257,7 +256,7 @@
         const db = getDatabase(app);
 
         const QUESTION_TIME_LIMIT = 60;
-        const AD_DURATION_SECONDS = 60; // 1 Minute Post-Quiz Ad Duration
+        const AD_DURATION_SECONDS = 60; // Ad appears ONLY for 1 minute when test finishes
         let matchQuestions = [];
 
         function toMarathiDigits(num) {
@@ -659,6 +658,9 @@
             roundEvaluated = false;
             matchQuestions = [];
 
+            // Ensure ad box is completely hidden & empty when entering a match
+            clearAdSlot();
+
             update(ref(db, 'online_players/' + myStudentId), { inMatch: true });
 
             document.getElementById('battle-section').classList.add('hidden');
@@ -893,6 +895,42 @@
             }, 3000);
         }
 
+        function injectAdForOneMinute() {
+            const adBox = document.getElementById('post-quiz-ad-box');
+            const slotContainer = document.getElementById('ad-slot-container');
+            adBox.classList.remove('hidden');
+
+            if (ADSENSE_SLOT_ID && ADSENSE_SLOT_ID !== "YOUR_AD_SLOT_ID") {
+                slotContainer.innerHTML = `
+                    <ins class="adsbygoogle"
+                         style="display:block;width:100%;min-height:140px;"
+                         data-ad-client="ca-pub-4385094162469874"
+                         data-ad-slot="${ADSENSE_SLOT_ID}"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                `;
+                try {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (e) {
+                    console.warn("AdSense push pending approval:", e);
+                }
+            } else {
+                slotContainer.innerHTML = `
+                    <div class="text-3xl">📚🎓</div>
+                    <h4 class="font-bold text-gray-800 text-sm sm:text-base">इयत्ता चौथी स्कॉलरशिप विशेष सराव संच!</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">गणित, बुद्धिमत्ता आणि मराठी व्याकरणाच्या सखोल मार्गदर्शनासाठी आमच्या मोफत अभ्यास मालेत सहभागी व्हा.</p>
+                    <span class="inline-block text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Google AdSense मंजुरी प्रक्रियेत आहे</span>
+                `;
+            }
+        }
+
+        function clearAdSlot() {
+            const adBox = document.getElementById('post-quiz-ad-box');
+            const slotContainer = document.getElementById('ad-slot-container');
+            adBox.classList.add('hidden');
+            slotContainer.innerHTML = ''; // Completely removes the ad DOM after 1 minute
+        }
+
         function showFinalMatchResult() {
             document.getElementById('round-winner-box').classList.add('hidden');
             document.getElementById('question-box').classList.add('hidden');
@@ -933,7 +971,8 @@
                 update(ref(db, `users/${currentGoogleUser.uid}/students/${myStudentId}`), { rating: myRating });
             }
 
-            // Start 1-Minute (60-second) Advertisement + Report Generating Countdown
+            // Inject & show ad ONLY now (for 1 minute) when test finishes
+            injectAdForOneMinute();
             startPostQuizAdTimer();
         }
 
@@ -968,7 +1007,9 @@
                     returnBtn.innerText = `📊 रिपोर्ट जनरेट होत आहे, प्रतीक्षा करा (${adSecondsLeft}s)`;
                 } else {
                     clearInterval(adTimerInterval);
-                    adTimerLabel.innerText = "✔️ पूर्ण झाले";
+                    // Remove the ad immediately once the 1-minute window ends!
+                    clearAdSlot();
+
                     reportBanner.className = "bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-center space-x-2 text-emerald-800";
                     reportSpinner.classList.add('hidden');
                     reportStatusText.innerText = "✅ तुमचा प्रगती रिपोर्ट तयार झाला आहे!";
@@ -982,6 +1023,7 @@
 
         window.returnToLobby = function() {
             clearInterval(adTimerInterval);
+            clearAdSlot();
             if (currentMatchId) {
                 remove(ref(db, 'matches/' + currentMatchId));
             }
