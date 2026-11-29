@@ -6,69 +6,101 @@
     <title>इयत्ता चौथी स्कॉलरशिप परीक्षा - 1v1 लाईव्ह युद्ध</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Poppins', sans-serif; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
     </style>
 </head>
-<body class="bg-indigo-50 min-h-screen flex flex-col items-center justify-center p-4">
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
 
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 text-center">
-        <h1 class="text-2xl font-bold text-indigo-700 mb-2">🎓 स्कॉलरशिप 1v1 लाईव्ह युद्ध</h1>
-        <p id="subtitle" class="text-gray-600 mb-6">तुमचे नाव प्रविष्ट करा आणि ऑनलाइन विद्यार्थ्यांशी स्पर्धा करा!</p>
+    <div class="glass-card rounded-3xl shadow-2xl w-full max-w-lg p-5 sm:p-8 text-center border border-white/20">
+        <div class="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+            🏆 स्कॉलरशिप लाईव्ह अरेना
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">1v1 लाईव्ह युद्ध</h1>
+        <p id="subtitle" class="text-gray-500 text-sm sm:text-base mb-6">तुमचे नाव प्रविष्ट करा आणि रँकिंग जिंका!</p>
 
         <!-- 1. Login Section -->
         <div id="login-section" class="space-y-4">
-            <input type="text" id="student-name" placeholder="तुमचे नाव टाका (उदा. रोहन)" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <button onclick="joinGame()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition duration-200 shadow-md">
-                नोंदणी करा व सुरू करा
+            <input type="text" id="student-name" placeholder="तुमचे नाव टाका (उदा. रोहन)" maxlength="15" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-indigo-600 text-center text-lg font-medium shadow-sm transition">
+            <button onclick="joinGame()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl transition duration-200 shadow-lg text-lg">
+                युद्धात सामील व्हा 🚀
             </button>
         </div>
 
-        <!-- 2. Lobby Section -->
-        <div id="battle-section" class="hidden mt-4">
-            <h2 class="text-lg font-semibold text-gray-800 mb-3">🟢 उपलब्ध लाईव्ह प्लेयर्स</h2>
-            <div id="players-list" class="space-y-2 max-h-56 overflow-y-auto border border-gray-100 p-2 rounded-lg bg-gray-50 text-left">
-                <p class="text-sm text-gray-500 text-center py-4">सध्या इतर कोणतेही खेळाडू ऑनलाइन नाहीत...</p>
+        <!-- 2. Lobby & Matchmaking Section -->
+        <div id="battle-section" class="hidden space-y-5 text-left">
+            <!-- Player Profile Bar -->
+            <div class="flex justify-between items-center bg-indigo-50 border border-indigo-100 p-4 rounded-2xl">
+                <div>
+                    <h3 id="profile-name" class="font-bold text-indigo-900 text-base">नाव</h3>
+                    <p class="text-xs text-indigo-600 font-semibold">रेटिंग: <span id="profile-rating" class="text-indigo-800 font-bold">1200</span> ⭐</p>
+                </div>
+                <button onclick="quickMatch()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-md transition animate-bounce">
+                    ⚡ पटकन खेळा (Quick Play)
+                </button>
             </div>
-            <button onclick="location.reload()" class="mt-6 text-sm text-red-600 hover:underline">बाहेर पडा / रीफ्रेश करा</button>
+
+            <!-- Tabs for Lobby / Leaderboard -->
+            <div class="flex border-b border-gray-200">
+                <button onclick="switchTab('lobby')" id="tab-lobby-btn" class="flex-1 pb-2 font-bold text-indigo-600 border-b-2 border-indigo-600 text-sm">ऑनलाइन प्लेयर्स (<span id="online-count">0</span>)</button>
+                <button onclick="switchTab('leaderboard')" id="tab-lead-btn" class="flex-1 pb-2 font-semibold text-gray-400 text-sm">🏆 लिडरबोर्ड</button>
+            </div>
+
+            <!-- Lobby Tab Content -->
+            <div id="lobby-tab-content">
+                <div id="players-list" class="space-y-2.5 max-h-48 overflow-y-auto p-1 text-left">
+                    <p class="text-sm text-gray-400 text-center py-6">इतर खेळाडू शोधत आहे...</p>
+                </div>
+            </div>
+
+            <!-- Leaderboard Tab Content -->
+            <div id="leaderboard-tab-content" class="hidden">
+                <div id="leaderboard-list" class="space-y-2 max-h-48 overflow-y-auto p-1 text-left">
+                    <!-- Leaderboard entries -->
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full text-xs text-red-500 hover:underline text-center pt-2">खाते लॉगआउट करा</button>
         </div>
 
         <!-- 3. 1v1 Live Quiz Section -->
         <div id="quiz-section" class="hidden text-left">
             <!-- Scoreboard Header -->
-            <div class="flex justify-between items-center bg-indigo-100 p-3 rounded-xl mb-4">
-                <div class="text-center">
-                    <p id="p1-name-label" class="text-xs font-semibold text-gray-600">तुम्ही</p>
-                    <p id="my-score-display" class="text-xl font-bold text-indigo-700">0</p>
+            <div class="flex justify-between items-center bg-gradient-to-r from-indigo-50 to-purple-50 p-3.5 rounded-2xl border border-indigo-100 mb-5 shadow-inner">
+                <div class="text-center flex-1">
+                    <p id="p1-name-label" class="text-xs font-bold text-indigo-600 truncate">तुम्ही</p>
+                    <p id="my-score-display" class="text-2xl font-extrabold text-indigo-700">0</p>
                 </div>
-                <div class="text-sm font-bold text-indigo-500 bg-white px-3 py-1 rounded-full shadow-sm">VS</div>
-                <div class="text-center">
-                    <p id="p2-name-label" class="text-xs font-semibold text-gray-600">प्रतिस्पर्धी</p>
-                    <p id="opp-score-display" class="text-xl font-bold text-pink-600">0</p>
+                <div class="text-xs font-black text-white bg-indigo-600 px-3 py-1.5 rounded-full shadow">VS</div>
+                <div class="text-center flex-1">
+                    <p id="p2-name-label" class="text-xs font-bold text-pink-600 truncate">प्रतिस्पर्धी</p>
+                    <p id="opp-score-display" class="text-2xl font-extrabold text-pink-600">0</p>
                 </div>
             </div>
 
             <!-- Question Card -->
-            <div id="question-box">
-                <div class="flex justify-between text-xs text-gray-500 mb-1">
+            <div id="question-box" class="space-y-4">
+                <div class="flex justify-between text-xs text-gray-400 font-semibold px-1">
                     <span id="q-counter">प्रश्न 1 / 5</span>
-                    <span class="text-indigo-600 font-semibold">प्रत्येक बरोबर उत्तरास +10 गुण</span>
+                    <span class="text-indigo-600">प्रत्येक बरोबर उत्तरास +10 गुण</span>
                 </div>
-                <h3 id="question-text" class="text-lg font-bold text-gray-800 mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                <h3 id="question-text" class="text-base sm:text-lg font-bold text-gray-800 bg-gray-50 p-4 rounded-2xl border border-gray-200 shadow-sm leading-relaxed">
                     प्रश्न लोड होत आहे...
                 </h3>
-                <div id="options-container" class="space-y-2">
+                <div id="options-container" class="space-y-2.5">
                     <!-- Options injected via JS -->
                 </div>
             </div>
 
             <!-- Result Box -->
-            <div id="result-box" class="hidden text-center py-4 space-y-4">
-                <div id="winner-banner" class="text-2xl font-bold text-indigo-700"></div>
-                <p id="final-score-text" class="text-gray-700 font-medium"></p>
-                <button onclick="returnToLobby()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition shadow-md">
-                    लॉबीमध्ये परत जा
+            <div id="result-box" class="hidden text-center py-6 space-y-5">
+                <div id="winner-banner" class="text-2xl font-black"></div>
+                <p id="final-score-text" class="text-gray-600 font-medium text-sm"></p>
+                <div id="rating-change-box" class="bg-indigo-50 p-3 rounded-xl text-indigo-800 font-bold text-sm"></div>
+                <button onclick="returnToLobby()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl transition shadow-lg">
+                    लॉबीमध्ये परत जा 🏠
                 </button>
             </div>
         </div>
@@ -92,37 +124,17 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // 4th Standard Scholarship Sample Questions
         const questionsBank = [
-            {
-                q: "१) ५६,७८९ या संख्येतील ७ या अंकाची स्थानिक किंमत किती?",
-                options: ["७०", "७००", "७०००", "७"],
-                ans: 1
-            },
-            {
-                q: "२) महाराष्ट्राची उपराजधानी कोणती आहे?",
-                options: ["मुंबई", "पुणे", "नागपूर", "नाशिक"],
-                ans: 2
-            },
-            {
-                q: "३) खालीलपैकी 'सूर्य' या शब्दाचा समानार्थी शब्द कोणता?",
-                options: ["चंद्र", "रवि", "गगन", "वारा"],
-                ans: 1
-            },
-            {
-                q: "४) एका चौरसाची बाजू ५ सेमी असल्यास त्याची परिमिती किती?",
-                options: ["१० सेमी", "१५ सेमी", "२० सेमी", "२५ सेमी"],
-                ans: 2
-            },
-            {
-                q: "५) छत्रपती शिवाजी महाराजांचा जन्म कोणत्या किल्ल्यावर झाला?",
-                options: ["रायगड", "प्रतापगड", "सिंहगड", "शिवनेरी"],
-                ans: 3
-            }
+            { q: "१) ५६,७८९ या संख्येतील ७ या अंकाची स्थानिक किंमत किती?", options: ["७०", "७००", "७०००", "७"], ans: 1 },
+            { q: "२) महाराष्ट्राची उपराजधानी कोणती आहे?", options: ["मुंबई", "पुणे", "नागपूर", "नाशिक"], ans: 2 },
+            { q: "३) खालीलपैकी 'सूर्य' या शब्दाचा समानार्थी शब्द कोणता?", options: ["चंद्र", "रवि", "गगन", "वारा"], ans: 1 },
+            { q: "४) एका चौरसाची बाजू ५ सेमी असल्यास त्याची परिमिती किती?", options: ["१० सेमी", "१५ सेमी", "२० सेमी", "२५ सेमी"], ans: 2 },
+            { q: "५) छत्रपती शिवाजी महाराजांचा जन्म कोणत्या किल्ल्यावर झाला?", options: ["रायगड", "प्रतापगड", "सिंहगड", "शिवनेरी"], ans: 3 }
         ];
 
         let myUserId = 'user_' + Math.random().toString(36).substring(2, 9);
         let myName = '';
+        let myRating = 1200;
         let currentMatchId = null;
         let opponentId = null;
         let opponentName = '';
@@ -138,47 +150,68 @@
                 alert('कृपया तुमचे नाव टाका!');
                 return;
             }
-
             document.getElementById('login-section').classList.add('hidden');
             document.getElementById('battle-section').classList.remove('hidden');
+            
+            document.getElementById('profile-name').innerText = myName;
+            document.getElementById('profile-rating').innerText = myRating;
 
             const userRef = ref(db, 'online_players/' + myUserId);
-            set(userRef, { name: myName, inMatch: false });
+            set(userRef, { name: myName, rating: myRating, inMatch: false });
             onDisconnect(userRef).remove();
 
-            // Listen to online players
+            // Listen to online players & leaderboard
             const playersRef = ref(db, 'online_players');
             onValue(playersRef, (snapshot) => {
                 const data = snapshot.val();
                 const list = document.getElementById('players-list');
+                const leadList = document.getElementById('leaderboard-list');
                 list.innerHTML = '';
+                leadList.innerHTML = '';
 
                 if (data) {
                     const keys = Object.keys(data);
+                    document.getElementById('online-count').innerText = keys.length;
+
+                    // Sort players by rating for Leaderboard
+                    const sortedPlayers = keys.map(id => ({ id, ...data[id] })).sort((a, b) => b.rating - a.rating);
+
+                    // Render Leaderboard
+                    sortedPlayers.forEach((p, idx) => {
+                        let rankEmoji = idx === 0 ? '👑' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx+1}`));
+                        leadList.innerHTML += `
+                            <div class="p-2.5 bg-white rounded-xl shadow-sm border border-gray-100 flex justify-between items-center text-sm font-medium">
+                                <span class="text-gray-800">${rankEmoji} ${p.name}</span>
+                                <span class="text-indigo-600 font-bold">${p.rating} ⭐</span>
+                            </div>
+                        `;
+                    });
+
+                    // Render Lobby
                     keys.forEach((id) => {
                         let player = data[id];
                         let isMe = (id === myUserId);
-
-                        let actionHtml = isMe 
-                            ? `<span class="text-green-600 text-xs font-bold animate-pulse">● ऑनलाईन</span>`
-                            : (player.inMatch 
-                                ? `<span class="text-amber-600 text-xs font-semibold">खेळत आहे...</span>`
-                                : `<button onclick="startChallenge('${id}', '${player.name.replace(/'/g, "\\'")}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition">⚔️ आव्हान द्या</button>`
-                              );
-
+                        let actionHtml = isMe ? `<span class="text-emerald-600 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-lg">● तुम्ही</span>` : 
+                            (player.inMatch ? `<span class="text-amber-500 text-xs font-semibold">खेळत आहे...</span>` : 
+                            `<button onclick="startChallenge('${id}', '${player.name.replace(/'/g, "\\'")}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">⚔️ आव्हान द्या</button>`);
+                        
                         list.innerHTML += `
-                            <div class="p-2.5 bg-white rounded-lg shadow-sm border border-gray-100 text-sm font-medium text-gray-700 flex justify-between items-center mb-2">
-                                <span>${player.name} ${isMe ? '<span class="text-indigo-600 font-bold">(तुम्ही)</span>' : ''}</span>
+                            <div class="p-3 bg-white rounded-xl shadow-sm border border-gray-100 flex justify-between items-center text-sm font-medium">
+                                <div>
+                                    <span class="text-gray-800 block">${player.name}</span>
+                                    <span class="text-xs text-gray-400">रेटिंग: ${player.rating || 1200} ⭐</span>
+                                </div>
                                 ${actionHtml}
                             </div>
                         `;
                     });
                 } else {
-                    list.innerHTML = `<p class="text-sm text-gray-500 text-center py-4">सध्या इतर कोणतेही खेळाडू ऑनलाइन नाहीत...</p>`;
+                    list.innerHTML = `<p class="text-sm text-gray-400 text-center py-6">सध्या इतर कोणतेही खेळाडू ऑनलाइन नाहीत...</p>`;
+                    document.getElementById('online-count').innerText = "0";
                 }
             });
 
-            // Listen for incoming match invites
+            // Listen for invites
             const inviteRef = ref(db, 'invites/' + myUserId);
             onDisconnect(inviteRef).remove();
             onValue(inviteRef, (snapshot) => {
@@ -190,29 +223,50 @@
             });
         };
 
-        // Player 1 initiates a challenge
+        window.switchTab = function(tab) {
+            if (tab === 'lobby') {
+                document.getElementById('lobby-tab-content').classList.remove('hidden');
+                document.getElementById('leaderboard-tab-content').classList.add('hidden');
+                document.getElementById('tab-lobby-btn').className = "flex-1 pb-2 font-bold text-indigo-600 border-b-2 border-indigo-600 text-sm";
+                document.getElementById('tab-lead-btn').className = "flex-1 pb-2 font-semibold text-gray-400 text-sm";
+            } else {
+                document.getElementById('lobby-tab-content').classList.add('hidden');
+                document.getElementById('leaderboard-tab-content').classList.remove('hidden');
+                document.getElementById('tab-lead-btn').className = "flex-1 pb-2 font-bold text-indigo-600 border-b-2 border-indigo-600 text-sm";
+                document.getElementById('tab-lobby-btn').className = "flex-1 pb-2 font-semibold text-gray-400 text-sm";
+            }
+        };
+
+        window.quickMatch = function() {
+            const playersRef = ref(db, 'online_players');
+            onValue(playersRef, (snapshot) => {
+                const data = snapshot.val();
+                if (!data || currentMatchId) return;
+                const available = Object.keys(data).filter(id => id !== myUserId && !data[id].inMatch);
+                if (available.length > 0) {
+                    let randomOppId = available[Math.floor(Math.random() * available.length)];
+                    let randomOppName = data[randomOppId].name;
+                    startChallenge(randomOppId, randomOppName);
+                } else {
+                    alert('सध्या खेळण्यासाठी दुसरा कोणताही खेळाडू उपलब्ध नाही. कृपया थोडा वेळ वाट पाहा!');
+                }
+            }, { onlyOnce: true });
+        };
+
         window.startChallenge = function(targetId, targetName) {
             const matchId = 'match_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
-            
-            // Create match node in Firebase
             const matchRef = ref(db, 'matches/' + matchId);
             set(matchRef, {
                 players: {
-                    [myUserId]: { name: myName, score: 0, finished: false },
-                    [targetId]: { name: targetName, score: 0, finished: false }
+                    [myUserId]: { name: myName, rating: myRating, score: 0, finished: false },
+                    [targetId]: { name: targetName, rating: 1200, score: 0, finished: false }
                 }
             }).then(() => {
-                // Notify opponent
-                set(ref(db, 'invites/' + targetId), {
-                    matchId: matchId,
-                    fromId: myUserId,
-                    fromName: myName
-                });
+                set(ref(db, 'invites/' + targetId), { matchId: matchId, fromId: myUserId, fromName: myName });
                 enterMatch(matchId, targetId, targetName);
             });
         };
 
-        // Both players enter the match UI
         function enterMatch(matchId, oppId, oppName) {
             currentMatchId = matchId;
             opponentId = oppId;
@@ -223,7 +277,6 @@
             myFinished = false;
             oppFinished = false;
 
-            // Mark player as busy in lobby
             update(ref(db, 'online_players/' + myUserId), { inMatch: true });
 
             document.getElementById('battle-section').classList.add('hidden');
@@ -231,24 +284,20 @@
             document.getElementById('question-box').classList.remove('hidden');
             document.getElementById('result-box').classList.add('hidden');
             document.getElementById('subtitle').innerText = "लाईव्ह 1v1 स्पर्धा सुरू आहे!";
-
             document.getElementById('p1-name-label').innerText = myName + " (तुम्ही)";
             document.getElementById('p2-name-label').innerText = opponentName;
             document.getElementById('my-score-display').innerText = "0";
             document.getElementById('opp-score-display').innerText = "0";
 
-            // Listen to live score updates in this match
             const matchPlayersRef = ref(db, `matches/${matchId}/players`);
             onValue(matchPlayersRef, (snapshot) => {
                 const playersData = snapshot.val();
                 if (!playersData || !currentMatchId) return;
-
                 if (playersData[opponentId]) {
                     oppScore = playersData[opponentId].score || 0;
                     oppFinished = playersData[opponentId].finished || false;
                     document.getElementById('opp-score-display').innerText = oppScore;
                 }
-
                 checkMatchCompletion();
             });
 
@@ -258,10 +307,7 @@
         function renderQuestion() {
             if (currentQIndex >= questionsBank.length) {
                 myFinished = true;
-                update(ref(db, `matches/${currentMatchId}/players/${myUserId}`), {
-                    score: myScore,
-                    finished: true
-                });
+                update(ref(db, `matches/${currentMatchId}/players/${myUserId}`), { score: myScore, finished: true });
                 document.getElementById('question-text').innerText = "तुमचे सर्व प्रश्न पूर्ण झाले आहेत! प्रतिस्पर्ध्याची वाट पाहत आहे...";
                 document.getElementById('options-container').innerHTML = '';
                 checkMatchCompletion();
@@ -271,13 +317,12 @@
             const qObj = questionsBank[currentQIndex];
             document.getElementById('q-counter').innerText = `प्रश्न ${currentQIndex + 1} / ${questionsBank.length}`;
             document.getElementById('question-text').innerText = qObj.q;
-
+            
             const container = document.getElementById('options-container');
             container.innerHTML = '';
-
             qObj.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left px-4 py-3 rounded-lg border border-gray-300 hover:bg-indigo-50 hover:border-indigo-400 font-medium text-gray-800 transition";
+                btn.className = "w-full text-left px-4 py-3.5 rounded-xl border-2 border-gray-200 hover:bg-indigo-50 hover:border-indigo-400 font-medium text-gray-700 transition shadow-sm text-sm sm:text-base";
                 btn.innerText = opt;
                 btn.onclick = () => handleAnswer(idx, btn);
                 container.appendChild(btn);
@@ -285,27 +330,22 @@
         }
 
         function handleAnswer(selectedIndex, btnElement) {
-            // Disable all buttons briefly
             const allBtns = document.querySelectorAll('#options-container button');
             allBtns.forEach(b => b.disabled = true);
 
             const correctIndex = questionsBank[currentQIndex].ans;
             if (selectedIndex === correctIndex) {
                 myScore += 10;
-                btnElement.classList.remove('border-gray-300', 'hover:bg-indigo-50');
-                btnElement.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold');
+                btnElement.classList.remove('border-gray-200', 'hover:bg-indigo-50');
+                btnElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
             } else {
-                btnElement.classList.remove('border-gray-300', 'hover:bg-indigo-50');
-                btnElement.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
-                allBtns[correctIndex].classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                btnElement.classList.remove('border-gray-200', 'hover:bg-indigo-50');
+                btnElement.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                allBtns[correctIndex].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
             }
 
             document.getElementById('my-score-display').innerText = myScore;
-
-            // Sync score to Firebase
-            update(ref(db, `matches/${currentMatchId}/players/${myUserId}`), {
-                score: myScore
-            });
+            update(ref(db, `matches/${currentMatchId}/players/${myUserId}`), { score: myScore });
 
             setTimeout(() => {
                 currentQIndex++;
@@ -317,21 +357,32 @@
             if (myFinished && oppFinished) {
                 document.getElementById('question-box').classList.add('hidden');
                 document.getElementById('result-box').classList.remove('hidden');
-
+                
                 const banner = document.getElementById('winner-banner');
+                const ratingBox = document.getElementById('rating-change-box');
+                let ratingChange = 15;
+
                 if (myScore > oppScore) {
                     banner.innerText = "🏆 अभिनंदन! तुम्ही जिंकलात!";
-                    banner.className = "text-2xl font-bold text-green-600";
+                    banner.className = "text-2xl font-black text-emerald-600";
+                    myRating += ratingChange;
+                    ratingBox.innerText = `रटिंग बदल: +${ratingChange} ⭐ (नवीन रटिंग: ${myRating})`;
                 } else if (myScore < oppScore) {
                     banner.innerText = `😔 ${opponentName} विजयी झाला!`;
-                    banner.className = "text-2xl font-bold text-red-600";
+                    banner.className = "text-2xl font-black text-rose-600";
+                    myRating = Math.max(100, myRating - ratingChange);
+                    ratingBox.innerText = `रटिंग बदल: -${ratingChange} ⭐ (नवीन रटिंग: ${myRating})`;
                 } else {
                     banner.innerText = "🤝 सामना बरोबरीत सुटला!";
-                    banner.className = "text-2xl font-bold text-amber-600";
+                    banner.className = "text-2xl font-black text-amber-600";
+                    ratingBox.innerText = `रटिंग बदल: 0 ⭐ (रटिंग कायम)`;
                 }
 
-                document.getElementById('final-score-text').innerText = 
-                    `तुमचे गुण: ${myScore} | ${opponentName} चे गुण: ${oppScore}`;
+                document.getElementById('profile-rating').innerText = myRating;
+                document.getElementById('final-score-text').innerText = `तुमचे गुण: ${myScore} | ${opponentName} चे गुण: ${oppScore}`;
+
+                // Update my rating in Firebase
+                update(ref(db, 'online_players/' + myUserId), { rating: myRating });
             }
         }
 
@@ -340,11 +391,10 @@
                 remove(ref(db, 'matches/' + currentMatchId));
             }
             currentMatchId = null;
-            update(ref(db, 'online_players/' + myUserId), { inMatch: false });
-
+            update(ref(db, 'online_players/' + myUserId), { inMatch: false, rating: myRating });
             document.getElementById('quiz-section').classList.add('hidden');
             document.getElementById('battle-section').classList.remove('hidden');
-            document.getElementById('subtitle').innerText = "तुमचे नाव प्रविष्ट करा आणि ऑनलाइन विद्यार्थ्यांशी स्पर्धा करा!";
+            document.getElementById('subtitle').innerText = "तुमचे नाव प्रविष्ट करा आणि रँकिंग जिंका!";
         };
     </script>
 </body>
