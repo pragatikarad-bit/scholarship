@@ -12,14 +12,14 @@
         button { background: #4f46e5; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 15px; }
         button:hover { background: #4338ca; }
         .hidden { display: none; }
-        .hint { color: #d97706; background: #fef3c7; padding: 8px; border-radius: 4px; margin-top: 10px; }
-        .solution { color: #059669; background: #d1fae5; padding: 8px; border-radius: 4px; margin-top: 10px; }
+        .hint { color: #d97706; background: #fef3c7; padding: 10px; border-radius: 6px; margin-top: 15px; text-align: left; }
+        .solution { color: #059669; background: #d1fae5; padding: 10px; border-radius: 6px; margin-top: 15px; text-align: left; }
     </style>
 </head>
 <body>
 
     <div class="card" id="main-container">
-        <!-- 1. चॅलेंज स्क्रीन (३० सेकंद वेळ) -->
+        <!-- १. चॅलेंज स्क्रीन (३० सेकंद वेळ) -->
         <div id="challenge-screen">
             <h2>⚔️ तुम्हाला 1v1 लाईव्ह चॅलेंज आले आहे!</h2>
             <p>चॅलेंज स्वीकारण्यासाठी ३० सेकंद बाकी आहेत:</p>
@@ -27,19 +27,19 @@
             <button onclick="acceptChallenge()">चॅलेंज स्वीकारा (Accept)</button>
         </div>
 
-        <!-- 2. क्विझ स्क्रीन -->
+        <!-- २. क्विझ स्क्रीन -->
         <div id="quiz-screen" class="hidden">
-            <h3>प्रश्न: भारताची राजधानी कोणती?</h3>
+            <h3>प्रश्न १: भारताची राजधानी कोणती?</h3>
             <div style="text-align: left; margin: 20px 0;">
-                <label><input type="radio" name="q1" value="A"> अ) मुंबई</label><br>
-                <label><input type="radio" name="q1" value="B"> ब) दिल्ली</label><br>
+                <label><input type="radio" name="q1" value="A"> अ) मुंबई</label><br><br>
+                <label><input type="radio" name="q1" value="B"> ब) दिल्ली</label><br><br>
                 <label><input type="radio" name="q1" value="C"> क) पुणे</label>
             </div>
             <button onclick="submitAnswer()">उत्तर तपासा</button>
             <div id="feedback"></div>
         </div>
 
-        <!-- 3. जाहिरात स्क्रीन (जास्तीत जास्त ६० सेकंद) -->
+        <!-- ३. जाहिरात स्क्रीन (जास्तीत जास्त ६० सेकंद) -->
         <div id="ad-screen" class="hidden">
             <h2>📢 प्रायोजित जाहिरात</h2>
             <p>कृपया ही जाहिरात पहा (जास्तीत जास्त ६० सेकंद)...</p>
@@ -47,7 +47,7 @@
             <button style="background: #dc2626;" onclick="skipAd()">जाहिरात स्किप करा (Skip Ad)</button>
         </div>
 
-        <!-- 4. सविस्तर रिपोर्ट स्क्रीन -->
+        <!-- ४. सविस्तर रिपोर्ट स्क्रीन -->
         <div id="report-screen" class="hidden">
             <h2>📊 सविस्तर प्रगती रिपोर्ट</h2>
             <p>तुम्ही यशस्वीपणे क्विझ पूर्ण केली आहे!</p>
@@ -60,12 +60,13 @@
     <script>
         let challengeTimer = 30;
         let adTimer = 60;
-        let challengeInterval, adInterval;
+        let challengeIntervalRef, adInterval;
         let adSkipped = false;
+        let isCorrect = false;
 
         // ३० सेकंद चॅलेंज टायमर सुरू करणे
         let timerElement = document.getElementById("timer");
-        let challengeIntervalRef = setInterval(() => {
+        challengeIntervalRef = setInterval(() => {
             challengeTimer--;
             timerElement.innerText = challengeTimer;
             if (challengeTimer <= 0) {
@@ -91,14 +92,16 @@
             }
 
             if (selected.value === "B") {
+                isCorrect = true;
                 feedback.innerHTML = `<div class="solution">🎉 अभिनंदन! तुमचे उत्तर बरोबर आहे.</div>`;
                 setTimeout(startAdSequence, 2000);
             } else {
+                isCorrect = false;
                 feedback.innerHTML = `
-                    <div class="hint">⚠️ हे उत्तर चुकीचे आहे! <strong>हिंट:</strong> ही देशाची आर्थिक राजधानी नाही तर राजकीय राजधानी आहे.</div>
+                    <div class="hint">⚠️ <strong>हिंट:</strong> तुम्ही निवडलेले उत्तर चुकीचे आहे. ही देशाची आर्थिक राजधानी नाही, तर राजकीय आणि प्रशासकीय राजधानी आहे जिथे संसद आहे.</div>
                     <div class="solution">💡 <strong>योग्य उत्तर:</strong> ब) दिल्ली</div>
                 `;
-                setTimeout(startAdSequence, 4000);
+                setTimeout(startAdSequence, 5000);
             }
         }
 
@@ -130,8 +133,8 @@
 
             document.getElementById("report-details").innerHTML = `
                 <p><strong>एकूण प्रश्न सोडवले:</strong> १</p>
-                <p><strong>मिळालेले गुण:</strong> अचूक उत्तर / हिंटनुसार पूर्ण</p>
-                <p><strong>वेळ:</strong> यशस्वीरीत्या पूर्ण</p>
+                <p><strong>स्थिती:</strong> ${isCorrect ? '✅ बरोबर उत्तर दिले' : '⚠️ चुकीच्या उत्तरावर हिंट व सोल्युशन पाहून पूर्ण केले'}</p>
+                <p><strong>जाहिरात स्थिती:</strong> यशस्वीरीत्या पूर्ण (न स्किप करता पाहिली)</p>
             `;
         }
     </script>
