@@ -192,11 +192,17 @@
                 <p class="text-xs text-indigo-500 font-semibold pt-2">पुढील प्रश्न लवकरच सुरू होईल...</p>
             </div>
 
-            <!-- Final Match Result + 1-Minute Advertisement Section -->
+            <!-- Final Match Result + Report Generating Banner + 1-Minute Advertisement Section -->
             <div id="result-box" class="hidden text-center py-4 space-y-4 animate-pop">
                 <div id="winner-banner" class="text-2xl font-black"></div>
                 <p id="final-score-text" class="text-gray-600 font-medium text-sm"></p>
                 <div id="rating-change-box" class="bg-indigo-50 p-3 rounded-xl text-indigo-800 font-bold text-sm"></div>
+
+                <!-- Report Generating Status Banner -->
+                <div id="report-generating-banner" class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center justify-center space-x-2.5 text-blue-800">
+                    <span id="report-spinner" class="inline-block animate-spin text-lg">🔄</span>
+                    <span id="report-status-text" class="text-xs sm:text-sm font-bold">📊 रिपोर्ट जनरेट होत आहे, कृपया प्रतीक्षा करा...</span>
+                </div>
 
                 <!-- 1-Minute Sponsored Ad Box -->
                 <div id="post-quiz-ad-box" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5 shadow-inner">
@@ -220,7 +226,7 @@
                 </div>
 
                 <button id="return-lobby-btn" onclick="returnToLobby()" disabled class="w-full bg-gray-400 cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition shadow-lg">
-                    ⏳ लॉबीमध्ये जाण्यासाठी प्रतीक्षा करा (60s)
+                    📊 रिपोर्ट जनरेट होत आहे, प्रतीक्षा करा (60s)
                 </button>
             </div>
         </div>
@@ -927,7 +933,7 @@
                 update(ref(db, `users/${currentGoogleUser.uid}/students/${myStudentId}`), { rating: myRating });
             }
 
-            // Start 1-Minute (60-second) Advertisement Countdown
+            // Start 1-Minute (60-second) Advertisement + Report Generating Countdown
             startPostQuizAdTimer();
         }
 
@@ -938,10 +944,17 @@
             const adTimerLabel = document.getElementById('ad-timer-label');
             const adProgressBar = document.getElementById('ad-progress-bar');
             const returnBtn = document.getElementById('return-lobby-btn');
+            const reportBanner = document.getElementById('report-generating-banner');
+            const reportSpinner = document.getElementById('report-spinner');
+            const reportStatusText = document.getElementById('report-status-text');
+
+            reportBanner.className = "bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center justify-center space-x-2.5 text-blue-800";
+            reportSpinner.classList.remove('hidden');
+            reportStatusText.innerText = "📊 रिपोर्ट जनरेट होत आहे, कृपया प्रतीक्षा करा...";
 
             returnBtn.disabled = true;
             returnBtn.className = "w-full bg-gray-400 cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition shadow-lg";
-            returnBtn.innerText = `⏳ लॉबीमध्ये जाण्यासाठी प्रतीक्षा करा (${adSecondsLeft}s)`;
+            returnBtn.innerText = `📊 रिपोर्ट जनरेट होत आहे, प्रतीक्षा करा (${adSecondsLeft}s)`;
             adTimerLabel.innerText = `⏳ ${adSecondsLeft}s`;
             adProgressBar.style.width = "100%";
 
@@ -952,10 +965,14 @@
 
                 if (adSecondsLeft > 0) {
                     adTimerLabel.innerText = `⏳ ${adSecondsLeft}s`;
-                    returnBtn.innerText = `⏳ लॉबीमध्ये जाण्यासाठी प्रतीक्षा करा (${adSecondsLeft}s)`;
+                    returnBtn.innerText = `📊 रिपोर्ट जनरेट होत आहे, प्रतीक्षा करा (${adSecondsLeft}s)`;
                 } else {
                     clearInterval(adTimerInterval);
                     adTimerLabel.innerText = "✔️ पूर्ण झाले";
+                    reportBanner.className = "bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-center space-x-2 text-emerald-800";
+                    reportSpinner.classList.add('hidden');
+                    reportStatusText.innerText = "✅ तुमचा प्रगती रिपोर्ट तयार झाला आहे!";
+
                     returnBtn.disabled = false;
                     returnBtn.className = "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl transition shadow-lg cursor-pointer";
                     returnBtn.innerText = "लॉबीमध्ये परत जा 🏠";
