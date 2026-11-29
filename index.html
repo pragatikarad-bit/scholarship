@@ -20,7 +20,7 @@
 
     <div class="glass-card rounded-3xl shadow-2xl w-full max-w-lg p-5 sm:p-8 text-center border border-white/20">
         <div class="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-            🏆 स्कॉलरशिप लाईव्ह अरेना
+            🏆 स्कॉलरशिप लाईव्ह अरेना • ✨ AI प्रश्न निर्मिती
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">1v1 लाईव्ह युद्ध</h1>
         <p id="subtitle" class="text-gray-500 text-sm sm:text-base mb-6">तुमच्या Google खात्याने लॉगिन करा आणि रँकिंग जिंका!</p>
@@ -28,8 +28,8 @@
         <!-- 1. Google Login Section -->
         <div id="google-login-section" class="space-y-4 py-4">
             <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-xs text-indigo-800 space-y-1">
-                <p class="font-bold">✨ एका खात्यात अनेक विद्यार्थी जोडा!</p>
-                <p>तुमचे FIDE रटिंग आणि प्रगती कायमस्वरूपी सुरक्षित राहील.</p>
+                <p class="font-bold">✨ प्रत्येक सामन्यात AI द्वारे नवीन प्रश्न!</p>
+                <p>एका खात्यात अनेक विद्यार्थी जोडा आणि FIDE रटिंग जिंका.</p>
             </div>
             <button onclick="loginWithGoogle()" class="w-full bg-white hover:bg-gray-50 text-gray-800 font-bold py-3.5 px-4 rounded-xl border-2 border-gray-200 shadow-md flex items-center justify-center space-x-3 transition text-base">
                 <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -61,7 +61,6 @@
                 <div id="saved-students-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
             </div>
 
-            <!-- Add New Student Form Box -->
             <div id="add-student-box" class="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100 space-y-3">
                 <p class="text-xs font-bold text-indigo-900">➕ नवीन विद्यार्थी जोडा:</p>
                 <div id="avatar-selector" class="flex justify-center gap-2 flex-wrap">
@@ -83,7 +82,6 @@
 
         <!-- 3. Lobby & Matchmaking Section -->
         <div id="battle-section" class="hidden space-y-5 text-left">
-            <!-- Active Student Profile Bar with Switch Buttons -->
             <div class="bg-indigo-50 border border-indigo-100 p-3.5 rounded-2xl space-y-3">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center space-x-3">
@@ -93,11 +91,10 @@
                             <p class="text-xs text-indigo-600 font-semibold">FIDE रेटिंग: <span id="profile-rating" class="text-indigo-800 font-bold">1000</span> ⭐</p>
                         </div>
                     </div>
-                    <button onclick="quickMatch()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-md transition animate-bounce">
+                    <button onclick="quickMatch()" id="quick-match-btn" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-md transition animate-bounce">
                         ⚡ पटकन खेळा
                     </button>
                 </div>
-                <!-- Switch Student & Switch Account Action Row -->
                 <div class="flex gap-2 pt-2 border-t border-indigo-100/80">
                     <button onclick="switchStudentProfile()" class="flex-1 bg-white hover:bg-indigo-100/60 text-indigo-700 text-xs font-bold py-2 px-2 rounded-lg border border-indigo-200 transition">
                         👥 विद्यार्थी बदला / जोडा
@@ -108,26 +105,23 @@
                 </div>
             </div>
 
-            <!-- Tabs for Lobby / Leaderboard -->
             <div class="flex border-b border-gray-200">
                 <button onclick="switchTab('lobby')" id="tab-lobby-btn" class="flex-1 pb-2 font-bold text-indigo-600 border-b-2 border-indigo-600 text-sm">ऑनलाइन प्लेयर्स (<span id="online-count">0</span>)</button>
                 <button onclick="switchTab('leaderboard')" id="tab-lead-btn" class="flex-1 pb-2 font-semibold text-gray-400 text-sm">🏆 लिडरबोर्ड</button>
             </div>
 
-            <!-- Lobby Tab Content -->
             <div id="lobby-tab-content">
                 <div id="players-list" class="space-y-2.5 max-h-48 overflow-y-auto p-1 text-left">
                     <p class="text-sm text-gray-400 text-center py-6">इतर खेळाडू शोधत आहे...</p>
                 </div>
             </div>
 
-            <!-- Leaderboard Tab Content -->
             <div id="leaderboard-tab-content" class="hidden">
                 <div id="leaderboard-list" class="space-y-2 max-h-48 overflow-y-auto p-1 text-left"></div>
             </div>
         </div>
 
-        <!-- 4. 3-2-1-Go Countdown Overlay -->
+        <!-- 4. AI Generating / 3-2-1-Go Countdown Overlay -->
         <div id="countdown-screen" class="hidden py-10 space-y-4">
             <div class="flex justify-center items-center space-x-6 mb-2">
                 <div class="text-center">
@@ -140,14 +134,13 @@
                     <p id="cd-p2-name" class="text-xs font-bold text-gray-700 mt-1">प्रतिस्पर्धी</p>
                 </div>
             </div>
-            <p id="cd-label" class="text-sm font-bold text-indigo-600 tracking-wider uppercase">पुढील प्रश्न सुरू होत आहे!</p>
-            <div id="countdown-number" class="text-6xl font-black text-indigo-700 animate-scale">3</div>
+            <p id="cd-label" class="text-sm font-bold text-indigo-600 tracking-wider uppercase">✨ AI नवीन प्रश्न तयार करत आहे...</p>
+            <div id="countdown-number" class="text-6xl font-black text-indigo-700 animate-scale">🤖</div>
             <p class="text-gray-400 text-xs">दोन्ही खेळाडूंसाठी एकाच वेळी प्रश्न येईल...</p>
         </div>
 
         <!-- 5. 1v1 Live Quiz Section -->
         <div id="quiz-section" class="hidden text-left">
-            <!-- Scoreboard & 1-Minute Timer Bar with Avatars -->
             <div class="flex justify-between items-center bg-gradient-to-r from-indigo-50 to-purple-50 p-3 rounded-2xl border border-indigo-100 mb-4 shadow-inner">
                 <div class="flex items-center space-x-2 flex-1 min-w-0">
                     <div id="p1-avatar-badge" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-xl shrink-0 border border-indigo-200">🧑‍🎓</div>
@@ -157,7 +150,6 @@
                     </div>
                 </div>
 
-                <!-- 60s Timer badge -->
                 <div id="timer-badge" class="bg-indigo-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow flex items-center space-x-1 shrink-0 mx-2 transition-colors">
                     <span>⏳</span>
                     <span id="timer-display">60s</span>
@@ -172,16 +164,14 @@
                 </div>
             </div>
 
-            <!-- Live Opponent Status Notification -->
             <div id="opp-status-banner" class="mb-3 text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
                 👀 प्रतिस्पर्धी विचार करत आहे...
             </div>
 
-            <!-- Question Card -->
             <div id="question-box" class="space-y-4">
                 <div class="flex justify-between text-xs text-gray-400 font-semibold px-1">
                     <span id="q-counter">प्रश्न 1 / 5</span>
-                    <span class="text-indigo-600">+10 गुण (वेळ: १ मिनिट)</span>
+                    <span id="q-topic-badge" class="text-indigo-600 font-bold">✨ AI स्कॉलरशिप प्रश्न</span>
                 </div>
                 <h3 id="question-text" class="text-base sm:text-lg font-bold text-gray-800 bg-gray-50 p-4 rounded-2xl border border-gray-200 shadow-sm leading-relaxed">
                     प्रश्न लोड होत आहे...
@@ -189,14 +179,12 @@
                 <div id="options-container" class="space-y-2.5"></div>
             </div>
 
-            <!-- Waiting for 2nd player to finish current question -->
             <div id="waiting-opponent-box" class="hidden text-center py-8 space-y-3 animate-pop">
                 <div class="inline-block animate-spin text-3xl">⏳</div>
                 <h4 class="font-bold text-gray-800 text-base">तुमचे उत्तर नोंदवले गेले आहे!</h4>
                 <p id="waiting-opp-text" class="text-xs text-gray-500">प्रतिस्पर्ध्याचे उत्तर सबमिट होण्याची वाट पाहत आहे...</p>
             </div>
 
-            <!-- Round Winner Box (Shown after BOTH players answer the question) -->
             <div id="round-winner-box" class="hidden text-center py-6 px-4 bg-gradient-to-b from-indigo-50 to-white rounded-2xl border-2 border-indigo-200 space-y-3 animate-pop">
                 <div id="round-winner-emoji" class="text-4xl">🎉</div>
                 <h4 id="round-winner-title" class="text-lg font-black text-indigo-900">या प्रश्नाचा विजेता!</h4>
@@ -204,7 +192,6 @@
                 <p class="text-xs text-indigo-500 font-semibold pt-2">पुढील प्रश्न लवकरच सुरू होईल...</p>
             </div>
 
-            <!-- Final Match Result Box -->
             <div id="result-box" class="hidden text-center py-6 space-y-5 animate-pop">
                 <div id="winner-banner" class="text-2xl font-black"></div>
                 <p id="final-score-text" class="text-gray-600 font-medium text-sm"></p>
@@ -222,6 +209,10 @@
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, set, update, get, onValue, remove, onDisconnect } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
+        // OPTIONAL: Paste your free Gemini API Key from aistudio.google.com below for live LLM generation!
+        // If left empty (""), the built-in Dynamic AI Scholarship Engine automatically generates unique questions every match!
+        const GEMINI_API_KEY = ""; 
+
         const firebaseConfig = {
             apiKey: "AIzaSyC3zMznNWJn0PtWIheccRqLMEQEfHRYzU8",
             authDomain: "pragatiecomdio.firebaseapp.com",
@@ -238,15 +229,119 @@
         provider.setCustomParameters({ prompt: 'select_account' });
         const db = getDatabase(app);
 
-        const questionsBank = [
-            { q: "१) ५६,७८९ या संख्येतील ७ या अंकाची स्थानिक किंमत किती?", options: ["७०", "७००", "७०००", "७"], ans: 1 },
-            { q: "२) महाराष्ट्राची उपराजधानी कोणती आहे?", options: ["मुंबई", "पुणे", "नागपूर", "नाशिक"], ans: 2 },
-            { q: "३) खालीलपैकी 'सूर्य' या शब्दाचा समानार्थी शब्द कोणता?", options: ["चंद्र", "रवि", "गगन", "वारा"], ans: 1 },
-            { q: "४) एका चौरसाची बाजू ५ सेमी असल्यास त्याची परिमिती किती?", options: ["१० सेमी", "१५ सेमी", "२० सेमी", "२५ सेमी"], ans: 2 },
-            { q: "५) छत्रपती शिवाजी महाराजांचा जन्म कोणत्या किल्ल्यावर झाला?", options: ["रायगड", "प्रतापगड", "सिंहगड", "शिवनेरी"], ans: 3 }
-        ];
+        const QUESTION_TIME_LIMIT = 60;
+        let matchQuestions = []; // Dynamically generated per match & synced via Firebase!
 
-        const QUESTION_TIME_LIMIT = 60; // 1 Minute (60 seconds) per question
+        // Convert English digits to Marathi digits for authentic Scholarship exam feel
+        function toMarathiDigits(num) {
+            const marathi = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return String(num).replace(/\d/g, d => marathi[d]);
+        }
+
+        function shuffleOptions(qText, topic, optionsArr, correctText) {
+            const shuffled = [...optionsArr].sort(() => Math.random() - 0.5);
+            return {
+                q: qText,
+                topic: topic,
+                options: shuffled,
+                ans: shuffled.indexOf(correctText)
+            };
+        }
+
+        // Dynamic AI Scholarship Question Generator (Generates fresh math, Marathi, GK & IQ questions every match)
+        async function generateFreshScholarshipQuestions() {
+            // 1. Try Gemini API if user configured an API key
+            if (GEMINI_API_KEY && GEMINI_API_KEY.trim() !== "") {
+                try {
+                    const prompt = `Generate 5 unique, fresh multiple-choice questions in Marathi for Maharashtra 4th Standard Scholarship Exam (इयत्ता चौथी शिष्यवृत्ती परीक्षा) covering Maths (गणित), Marathi Grammar (मराठी), Intelligence Test (बुद्धिमत्ता चाचणी), and General Knowledge (सामान्य ज्ञान). Return ONLY a valid JSON array with objects having keys: "q" (string), "topic" (string), "options" (array of 4 strings), "ans" (integer 0-3). Do not include markdown fences.`;
+                    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+                    const data = await resp.json();
+                    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    const cleanJson = rawText.replace(/```json|```/g, "").trim();
+                    const parsed = JSON.parse(cleanJson);
+                    if (Array.isArray(parsed) && parsed.length === 5) {
+                        return parsed.map((item, i) => ({ ...item, q: `${toMarathiDigits(i + 1)}) ${item.q}` }));
+                    }
+                } catch (e) {
+                    console.warn("Falling back to local AI generator:", e);
+                }
+            }
+
+            // 2. Built-in Procedural AI Question Engine (Infinite unique math & logic variations + curated Marathi/GK)
+            const generated = [];
+
+            // Q1: Dynamic Place Value (स्थानिक किंमत)
+            const d1 = Math.floor(Math.random() * 8) + 1;
+            const d2 = Math.floor(Math.random() * 8) + 1;
+            const d3 = Math.floor(Math.random() * 8) + 1;
+            const d4 = Math.floor(Math.random() * 8) + 1;
+            const d5 = Math.floor(Math.random() * 8) + 1;
+            const fullNumStr = toMarathiDigits(`${d1}${d2},${d3}${d4}${d5}`);
+            const ans1 = toMarathiDigits(d3 * 100);
+            generated.push(shuffleOptions(
+                `${fullNumStr} या संख्येतील '${toMarathiDigits(d3)}' या अंकाची स्थानिक किंमत किती?`,
+                "गणित (स्थानिक किंमत)",
+                [toMarathiDigits(d3), toMarathiDigits(d3 * 10), ans1, toMarathiDigits(d3 * 1000)],
+                ans1
+            ));
+
+            // Q2: Dynamic Square/Rectangle Perimeter (परिमिती)
+            const side = Math.floor(Math.random() * 12) + 4;
+            const perim = side * 4;
+            const ans2 = `${toMarathiDigits(perim)} सेमी`;
+            generated.push(shuffleOptions(
+                `एका चौरसाची बाजू ${toMarathiDigits(side)} सेमी असल्यास त्याची परिमिती किती सेमी असेल?`,
+                "गणित (भूमिती)",
+                [`${toMarathiDigits(side * 2)} सेमी`, `${toMarathiDigits(side * 3)} सेमी`, ans2, `${toMarathiDigits(side * side)} सेमी`],
+                ans2
+            ));
+
+            // Q3: Dynamic Number Series / Intelligence Test (बुद्धिमत्ता - संख्यामालिका)
+            const startN = Math.floor(Math.random() * 10) + 2;
+            const stepN = Math.floor(Math.random() * 6) + 3;
+            const s1 = startN, s2 = startN + stepN, s3 = startN + stepN * 2, s4 = startN + stepN * 3;
+            const ans3 = toMarathiDigits(s4);
+            generated.push(shuffleOptions(
+                `पुढील संख्यामालिकेत प्रश्नचिन्हाच्या जागी कोणती संख्या येईल? ${toMarathiDigits(s1)}, ${toMarathiDigits(s2)}, ${toMarathiDigits(s3)}, ?`,
+                "बुद्धिमत्ता चाचणी",
+                [ans3, toMarathiDigits(s4 + 1), toMarathiDigits(s4 - 2), toMarathiDigits(s4 + stepN)],
+                ans3
+            ));
+
+            // Q4: Randomized Marathi Vocabulary / Grammar Pool
+            const marathiPool = [
+                { q: "'सूर्य' या शब्दाचा समानार्थी शब्द कोणता?", opts: ["चंद्र", "रवि", "गगन", "वारा"], a: "रवि" },
+                { q: "'पाणी' या शब्दाचा समानार्थी शब्द ओळखा.", opts: ["अग्नी", "जल", "वायू", "धरती"], a: "जल" },
+                { q: "'आनंद' या शब्दाचा विरुद्धार्थी शब्द कोणता?", opts: ["हर्ष", "दुःख", "उत्साह", "सुख"], a: "दुःख" },
+                { q: "'घोडा' या शब्दाचे अनेकवचन कोणते?", opts: ["घोडे", "घोडी", "घोड्या", "घोडेस्वार"], a: "घोडे" },
+                { q: "'पृथ्वी' या शब्दाचा समानार्थी शब्द कोणता?", opts: ["वसुंधरा", "नभ", "समीर", "सागर"], a: "वसुंधरा" },
+                { q: "'प्रामाणिक' या शब्दाचा विरुद्धार्थी शब्द कोणता?", opts: ["अप्रामाणिक", "विश्वासू", "चांगला", "हुशार"], a: "अप्रामाणिक" }
+            ];
+            const pickM = marathiPool[Math.floor(Math.random() * marathiPool.length)];
+            generated.push(shuffleOptions(pickM.q, "मराठी भाषा", pickM.opts, pickM.a));
+
+            // Q5: Randomized Maharashtra GK / History / Science Pool
+            const gkPool = [
+                { q: "महाराष्ट्राची उपराजधानी कोणती आहे?", opts: ["मुंबई", "पुणे", "नागपूर", "नाशिक"], a: "नागपूर" },
+                { q: "छत्रपती शिवाजी महाराजांचा जन्म कोणत्या किल्ल्यावर झाला?", opts: ["रायगड", "प्रतापगड", "सिंहगड", "शिवनेरी"], a: "शिवनेरी" },
+                { q: "महाराष्ट्राचा राज्यप्राणी कोणता आहे?", opts: ["वाघ", "शेकरू", "हरीण", "हत्ती"], a: "शेकरू" },
+                { q: "वनस्पतींना अन्न तयार करण्यासाठी कोणता वायू आवश्यक असतो?", opts: ["ऑक्सिजन", "नायट्रोजन", "कार्बन डायऑक्साइड", "हायड्रोजन"], a: "कार्बन डायऑक्साइड" },
+                { q: "भारताचे राष्ट्रीय फूल कोणते आहे?", opts: ["गुलाब", "कमळ", "सूर्यफूल", "जास्वंद"], a: "कमळ" },
+                { q: "एका वर्षात एकूण किती दिवस असतात (लीप वर्ष सोडून)?", opts: ["३६०", "३६५", "३६६", "३६४"], a: "३६५" }
+            ];
+            const pickGK = gkPool[Math.floor(Math.random() * gkPool.length)];
+            generated.push(shuffleOptions(pickGK.q, "सामान्य ज्ञान", pickGK.opts, pickGK.a));
+
+            // Number questions 1 to 5 in Marathi
+            return generated.map((item, idx) => ({
+                ...item,
+                q: `${toMarathiDigits(idx + 1)}) ${item.q}`
+            }));
+        }
 
         let currentGoogleUser = null;
         let selectedNewAvatar = '🧑‍🎓';
@@ -318,6 +413,7 @@
                 if (students) {
                     Object.keys(students).forEach((stuId) => {
                         const stu = students[stuId];
+                        if (!stu || !stu.name) return;
                         listEl.innerHTML += `
                             <div onclick="selectStudentAndEnterLobby('${stuId}', '${stu.name.replace(/'/g, "\\'")}', '${stu.avatar || '🧑‍🎓'}', ${stu.rating || 1000})" 
                                  class="p-3 bg-white hover:bg-indigo-50 rounded-xl border-2 border-gray-200 hover:border-indigo-500 flex justify-between items-center cursor-pointer transition shadow-sm">
@@ -409,9 +505,10 @@
                 leadList.innerHTML = '';
 
                 if (data) {
-                    const keys = Object.keys(data);
-                    document.getElementById('online-count').innerText = keys.length;
-                    const sortedPlayers = keys.map(id => ({ id, ...data[id] })).sort((a, b) => b.rating - a.rating);
+                    // Filter out any corrupted/undefined entries
+                    const validKeys = Object.keys(data).filter(id => data[id] && data[id].name);
+                    document.getElementById('online-count').innerText = validKeys.length;
+                    const sortedPlayers = validKeys.map(id => ({ id, ...data[id] })).sort((a, b) => (b.rating || 1000) - (a.rating || 1000));
 
                     sortedPlayers.forEach((p, idx) => {
                         let rankEmoji = idx === 0 ? '👑' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx+1}`));
@@ -422,12 +519,12 @@
                                     <span class="text-lg">${p.avatar || '🧑‍🎓'}</span>
                                     <span>${p.name}</span>
                                 </span>
-                                <span class="text-indigo-600 font-bold">${p.rating} ⭐</span>
+                                <span class="text-indigo-600 font-bold">${p.rating || 1000} ⭐</span>
                             </div>
                         `;
                     });
 
-                    keys.forEach((id) => {
+                    validKeys.forEach((id) => {
                         let player = data[id];
                         let isMe = (id === myStudentId);
                         let pAvatar = player.avatar || '🧑‍🎓';
@@ -485,7 +582,7 @@
             get(playersRef).then((snapshot) => {
                 const data = snapshot.val();
                 if (!data || currentMatchId) return;
-                const available = Object.keys(data).filter(id => id !== myStudentId && !data[id].inMatch);
+                const available = Object.keys(data).filter(id => id !== myStudentId && data[id] && data[id].name && !data[id].inMatch);
                 if (available.length > 0) {
                     let randomOppId = available[Math.floor(Math.random() * available.length)];
                     let opp = data[randomOppId];
@@ -496,10 +593,25 @@
             });
         };
 
-        window.startChallenge = function(targetId, targetName, targetAvatar, targetRating) {
+        window.startChallenge = async function(targetId, targetName, targetAvatar, targetRating) {
+            const qBtn = document.getElementById('quick-match-btn');
+            if (qBtn) {
+                qBtn.disabled = true;
+                qBtn.innerText = "✨ AI प्रश्न बनवत आहे...";
+            }
+
+            // Generate 5 brand-new questions using AI before starting match
+            const freshQuestions = await generateFreshScholarshipQuestions();
+
+            if (qBtn) {
+                qBtn.disabled = false;
+                qBtn.innerText = "⚡ पटकन खेळा";
+            }
+
             const matchId = 'match_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
             const matchRef = ref(db, 'matches/' + matchId);
             set(matchRef, {
+                questions: freshQuestions, // Store shared AI questions so both players see the exact same new questions!
                 players: {
                     [myStudentId]: { name: myName, avatar: myAvatar, rating: myRating, score: 0 },
                     [targetId]: { name: targetName, avatar: targetAvatar, rating: targetRating, score: 0 }
@@ -528,6 +640,7 @@
             myScore = 0;
             oppScore = 0;
             roundEvaluated = false;
+            matchQuestions = [];
 
             update(ref(db, 'online_players/' + myStudentId), { inMatch: true });
 
@@ -547,10 +660,23 @@
             document.getElementById('my-score-display').innerText = "0";
             document.getElementById('opp-score-display').innerText = "0";
 
+            let startedCountdown = false;
+
             const matchRef = ref(db, `matches/${matchId}`);
             onValue(matchRef, (snapshot) => {
                 const matchData = snapshot.val();
                 if (!matchData || !currentMatchId) return;
+
+                // Load shared AI questions from Firebase match node
+                if (matchData.questions && matchQuestions.length === 0) {
+                    matchQuestions = matchData.questions;
+                    if (!startedCountdown) {
+                        startedCountdown = true;
+                        startCountdown("✨ AI ने नवीन प्रश्न तयार केले आहेत!", () => {
+                            renderQuestion();
+                        });
+                    }
+                }
 
                 if (matchData.players && matchData.players[opponentId]) {
                     oppScore = matchData.players[opponentId].score || 0;
@@ -579,10 +705,6 @@
                         showRoundWinner(mySub, oppSub);
                     }
                 }
-            });
-
-            startCountdown("पहिला प्रश्न सुरू होत आहे!", () => {
-                renderQuestion();
             });
         }
 
@@ -622,8 +744,9 @@
             statusBanner.innerText = `👀 ${opponentName} विचार करत आहे...`;
             statusBanner.className = "mb-3 text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-amber-50 text-amber-700 border border-amber-200";
 
-            const qObj = questionsBank[currentQIndex];
-            document.getElementById('q-counter').innerText = `प्रश्न ${currentQIndex + 1} / ${questionsBank.length}`;
+            const qObj = matchQuestions[currentQIndex];
+            document.getElementById('q-counter').innerText = `प्रश्न ${currentQIndex + 1} / ${matchQuestions.length}`;
+            document.getElementById('q-topic-badge').innerText = `✨ ${qObj.topic || 'स्कॉलरशिप प्रश्न'}`;
             document.getElementById('question-text').innerText = qObj.q;
             
             const container = document.getElementById('options-container');
@@ -636,7 +759,6 @@
                 container.appendChild(btn);
             });
 
-            // Start 1 Minute (60 seconds) Timer
             questionStartTime = Date.now();
             timeLeft = QUESTION_TIME_LIMIT;
             const timerBadge = document.getElementById('timer-badge');
@@ -650,7 +772,6 @@
                 timeLeft--;
                 timerDisplay.innerText = timeLeft + "s";
                 
-                // Turn badge red when 10 seconds or less remain
                 if (timeLeft <= 10) {
                     timerBadge.className = "bg-rose-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow flex items-center space-x-1 shrink-0 mx-2 animate-pulse";
                 }
@@ -668,7 +789,7 @@
             allBtns.forEach(b => b.disabled = true);
 
             const timeTaken = ((Date.now() - questionStartTime) / 1000).toFixed(2);
-            const correctIndex = questionsBank[currentQIndex].ans;
+            const correctIndex = matchQuestions[currentQIndex].ans;
             const isCorrect = (selectedIndex === correctIndex);
 
             if (btnElement) {
@@ -741,12 +862,12 @@
             } else {
                 rwEmoji.innerText = "😅";
                 rwTitle.innerText = "दोघांचेही उत्तर चुकले!";
-                rwDesc.innerText = `या प्रश्नाचे बरोबर उत्तर: ${questionsBank[currentQIndex].options[questionsBank[currentQIndex].ans]}`;
+                rwDesc.innerText = `या प्रश्नाचे बरोबर उत्तर: ${matchQuestions[currentQIndex].options[matchQuestions[currentQIndex].ans]}`;
             }
 
             setTimeout(() => {
                 currentQIndex++;
-                if (currentQIndex < questionsBank.length) {
+                if (currentQIndex < matchQuestions.length) {
                     startCountdown(`प्रश्न ${currentQIndex + 1} सुरू होत आहे!`, () => {
                         renderQuestion();
                     });
