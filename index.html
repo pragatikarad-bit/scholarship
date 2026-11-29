@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>इयत्ता चौथी स्कॉलरशिप परीक्षा - 1v1 लाईव्ह युद्ध</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-indigo-50 min-h-screen flex flex-col items-center justify-center p-4">
 
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 text-center">
+        <h1 class="text-2xl font-bold text-indigo-700 mb-2">🎓 स्कॉलरशिप 1v1 लाईव्ह युद्ध</h1>
+        <p class="text-gray-600 mb-6">तुमचे नाव प्रविष्ट करा आणि ऑनलाइन विद्यार्थ्यांशी स्पर्धा करा!</p>
+
+        <div id="login-section" class="space-y-4">
+            <input type="text" id="student-name" placeholder="तुमचे नाव टाका (उदा. रोहन)" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button onclick="joinGame()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition duration-200 shadow-md">
+                नोंदणी करा व सुरू करा
+            </button>
+        </div>
+
+        <div id="battle-section" class="hidden mt-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">🟢 उपलब्ध लाईव्ह प्लेयर्स</h2>
+            <div id="players-list" class="space-y-2 max-h-48 overflow-y-auto border border-gray-100 p-2 rounded-lg bg-gray-50 text-left">
+                <p class="text-sm text-gray-500 text-center py-4">सध्या इतर कोणतेही खेळाडू ऑनलाइन नाहीत...</p>
+            </div>
+            <button onclick="location.reload()" class="mt-6 text-sm text-red-600 hover:underline">बाहेर पडा / रीफ्रेश करा</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Realtime Database Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove, onDisconnect } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyC3zMznNWJn0PtWIheccRqLMEQEfHRYzU8",
+          authDomain: "pragatiecomdio.firebaseapp.com",
+          projectId: "pragatiecomdio",
+          storageBucket: "pragatiecomdio.firebasestorage.app",
+          messagingSenderId: "263166870117",
+          appId: "1:263166870117:web:b67445a1df3498ce60bc8c",
+          measurementId: "G-7Q2HJNFRCG"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let myUserId = 'user_' + Math.random().toString(36).substring(2, 9);
+        let myName = '';
+
+        window.joinGame = function() {
+            myName = document.getElementById('student-name').value.trim();
+            if (!myName) {
+                alert('कृपया तुमचे नाव टाका!');
+                return;
+            }
+
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('battle-section').classList.remove('hidden');
+
+            const userRef = ref(db, 'online_players/' + myUserId);
+            set(userRef, { name: myName });
+
+            onDisconnect(userRef).remove();
+
+            const playersRef = ref(db, 'online_players');
+            onValue(playersRef, (snapshot) => {
+                const data = snapshot.val();
+                const list = document.getElementById('players-list');
+                list.innerHTML = '';
+
+                if (data) {
+                    Object.keys(data).forEach((id) => {
+                        let player = data[id];
+                        let isMe = (id === myUserId);
+                        
+                        list.innerHTML += `
+                            <div class="p-2 bg-white rounded shadow text-sm font-medium text-gray-700 flex justify-between items-center mb-2">
+                                <span>${player.name} ${isMe ? '(तुम्ही)' : ''}</span>
+                                <span class="text-green-600 text-xs font-bold animate-pulse">● ऑनलाईन</span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    list.innerHTML = `<p class="text-sm text-gray-500 text-center py-4">सध्या इतर कोणतेही खेळाडू ऑनलाइन नाहीत...</p>`;
+                }
+            });
+        };
+    </script>
+</body>
+</html>
