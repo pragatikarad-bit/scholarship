@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scholarship 4th - 1v1 लाईव्ह युद्ध</title>
+    
     <!-- Google AdSense Verification Script -->
     <meta name="google-adsense-account" content="ca-pub-2816378703621135">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2816378703621135" crossorigin="anonymous"></script>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
         body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); }
         .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
@@ -30,15 +33,11 @@
 
         <!-- 1. Google Login Section -->
         <div id="google-login-section" class="space-y-4 py-4">
-            
-            <!-- App Logo Container -->
             <div class="flex flex-col items-center justify-center mb-2">
                 <div class="w-20 h-20 rounded-2xl bg-indigo-600 shadow-lg flex items-center justify-center overflow-hidden border-2 border-indigo-200 mb-2">
-                    <img src="YOUR_LOGO_URL_HERE" alt="PEWS - abhyasmitra Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="hidden text-4xl">🎓</span>
+                    <span class="text-4xl">🎓</span>
                 </div>
             </div>
-
             <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-xs text-indigo-800 space-y-1">
                 <p class="font-bold">✨ विषयानुरूप रँकिंग व थेट तुलना!</p>
                 <p>आपल्या मित्रांना आव्हान द्या आणि FIDE रँक वाढवा.</p>
@@ -136,7 +135,6 @@
         <!-- 4. Opponent Comparison & Challenge Modal Screen -->
         <div id="comparison-modal" class="hidden py-4 space-y-4 animate-pop">
             <h3 class="text-lg font-black text-indigo-900 text-center">⚔️ 1v1 सामना तुलना</h3>
-            
             <div class="flex justify-around items-center bg-indigo-50 p-3 rounded-2xl border border-indigo-100">
                 <div class="text-center">
                     <div id="comp-p1-avatar" class="w-12 h-12 mx-auto rounded-full bg-white shadow flex items-center justify-center text-2xl border border-indigo-200">🧑‍🎓</div>
@@ -151,36 +149,27 @@
                 </div>
             </div>
 
-            <!-- Subjectwise Comparison Stats -->
             <div class="bg-white p-3.5 rounded-2xl border border-gray-200 space-y-2.5 text-xs">
                 <p class="font-bold text-gray-700 text-center border-b pb-1">📊 विषयनिहाय अचूकता तुलना (Accuracy)</p>
-                
                 <div class="space-y-1.5">
                     <div class="flex justify-between font-semibold text-gray-600"><span>📐 गणित:</span><span id="stat-math">85% vs 78%</span></div>
                     <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden flex"><div id="bar-math-p1" class="bg-indigo-600 h-full" style="width: 50%;"></div><div id="bar-math-p2" class="bg-pink-500 h-full" style="width: 50%;"></div></div>
-
                     <div class="flex justify-between font-semibold text-gray-600"><span>🧩 बुद्धिमत्ता:</span><span id="stat-iq">90% vs 82%</span></div>
                     <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden flex"><div id="bar-iq-p1" class="bg-indigo-600 h-full" style="width: 50%;"></div><div id="bar-iq-p2" class="bg-pink-500 h-full" style="width: 50%;"></div></div>
-
                     <div class="flex justify-between font-semibold text-gray-600"><span>🔤 इंग्रजी:</span><span id="stat-eng">75% vs 88%</span></div>
                     <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden flex"><div id="bar-eng-p1" class="bg-indigo-600 h-full" style="width: 50%;"></div><div id="bar-eng-p2" class="bg-pink-500 h-full" style="width: 50%;"></div></div>
-
                     <div class="flex justify-between font-semibold text-gray-600"><span>📚 मराठी:</span><span id="stat-mar">92% vs 85%</span></div>
                     <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden flex"><div id="bar-mar-p1" class="bg-indigo-600 h-full" style="width: 50%;"></div><div id="bar-mar-p2" class="bg-pink-500 h-full" style="width: 50%;"></div></div>
                 </div>
             </div>
 
             <div class="flex gap-2">
-                <button onclick="cancelComparison()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition">
-                    रद्द करा
-                </button>
-                <button id="send-challenge-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
-                    ⚔️ आव्हान पाठवा
-                </button>
+                <button onclick="cancelComparison()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition">रद्द करा</button>
+                <button id="send-challenge-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">⚔️ आव्हान पाठवा</button>
             </div>
         </div>
 
-        <!-- 5. AI Generating / 3-2-1-Go Countdown Overlay -->
+        <!-- 5. Countdown Overlay -->
         <div id="countdown-screen" class="hidden py-10 space-y-4">
             <div class="flex justify-center items-center space-x-6 mb-2">
                 <div class="text-center">
@@ -208,12 +197,9 @@
                         <p id="my-score-display" class="text-lg font-extrabold text-indigo-800 leading-tight">0</p>
                     </div>
                 </div>
-
                 <div id="timer-badge" class="bg-indigo-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow flex items-center space-x-1 shrink-0 mx-2 transition-colors">
-                    <span>⏳</span>
-                    <span id="timer-display">60s</span>
+                    <span>⏳</span> <span id="timer-display">60s</span>
                 </div>
-
                 <div class="flex items-center justify-end space-x-2 flex-1 min-w-0 text-right">
                     <div class="truncate">
                         <p id="p2-name-label" class="text-xs font-bold text-pink-700 truncate">प्रतिस्पर्धी</p>
@@ -242,6 +228,7 @@
                 <div class="inline-block animate-spin text-3xl">⏳</div>
                 <h4 class="font-bold text-gray-800 text-base">तुम्ही उत्तर सबमिट केले आहे!</h4>
                 <p id="waiting-opp-text" class="text-xs text-gray-500">प्रतिस्पर्धी उत्तर मिळेपर्यंत किंवा वेळ संपण्यापर्यंत थांबा...</p>
+                <button onclick="forceAdvanceRound()" class="mt-3 text-xs text-indigo-600 underline font-semibold">पुढे जा ➡️</button>
             </div>
 
             <div id="round-winner-box" class="hidden text-center py-6 px-4 bg-gradient-to-b from-indigo-50 to-white rounded-2xl border-2 border-indigo-200 space-y-3 animate-pop">
@@ -255,15 +242,20 @@
             <div id="result-box" class="hidden text-center py-4 space-y-4 animate-pop">
                 <div id="winner-banner" class="text-2xl font-black"></div>
                 <p id="final-score-text" class="text-gray-600 font-medium text-sm"></p>
-
+                
                 <div id="post-quiz-ad-box" class="hidden bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 space-y-2.5 shadow-inner">
                     <div class="flex justify-between items-center text-xs font-bold text-amber-800">
                         <span class="bg-amber-200/80 px-2 py-0.5 rounded uppercase tracking-wider">📢 जाहिरात (Sponsored Ad)</span>
                         <span id="ad-timer-label" class="text-rose-600 font-extrabold">⏳ 60s</span>
                     </div>
-                    
                     <div id="ad-slot-container" class="bg-white rounded-xl border border-amber-100 p-3 min-h-[150px] flex flex-col items-center justify-center overflow-hidden shadow-sm">
-                        <ins class="adsbygoogle" style="display:block;width:100%;min-height:140px;" data-ad-client="ca-pub-2816378703621135" data-ad-slot="YOUR_AD_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                        <!-- REPLACE YOUR_AD_SLOT_ID WITH YOUR ACTUAL NUMERIC AD SLOT ID FROM ADSENSE -->
+                        <ins class="adsbygoogle"
+                             style="display:block;width:100%;min-height:140px;"
+                             data-ad-client="ca-pub-2816378703621135"
+                             data-ad-slot="YOUR_AD_SLOT_ID"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
                     </div>
                 </div>
 
@@ -302,6 +294,7 @@
 
         const QUESTION_TIME_LIMIT = 60;
         let matchQuestions = [];
+        let selectedNewAvatar = '🧑‍🎓';
 
         function toMarathiDigits(num) {
             const marathi = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
@@ -322,18 +315,24 @@
                 () => shuffleOptions(`'सूर्य' या शब्दाचा समानार्थी शब्द खालीलपैकी कोणता नाही?`, "मराठी: समानार्थी शब्द", ["रवि", "दिनकर", "सुधाकर", "भास्कर"], "सुधाकर")
             ];
             const selected = [...comprehensivePool].sort(() => Math.random() - 0.5);
-            return selected.map((item, idx) => ({ ...item(), q: `${toMarathiDigits(idx + 1)}) ${item().q}` }));
+            return selected.map((item, idx) => {
+                const qData = item();
+                return { ...qData, q: `${toMarathiDigits(idx + 1)}) ${qData.q}` };
+            });
         }
 
         let currentGoogleUser = null, myStudentId = null, myName = '', myAvatar = '🧑‍🎓', myRating = 1000;
         let currentMatchId = null, opponentId = null, opponentName = '', opponentAvatar = '👩‍🎓', opponentRating = 1000;
         let currentQIndex = 0, myScore = 0, oppScore = 0, timerInterval = null, timeLeft = QUESTION_TIME_LIMIT;
         let hasAnsweredCurrentQ = false;
+        let isMatchFinished = false;
         let matchRefListener = null;
 
         onAuthStateChanged(auth, (user) => {
-            if (user) { currentGoogleUser = user; showStudentSelector(user); }
-            else {
+            if (user) {
+                currentGoogleUser = user;
+                showStudentSelector(user);
+            } else {
                 document.getElementById('google-login-section').classList.remove('hidden');
                 document.getElementById('student-select-section').classList.add('hidden');
                 document.getElementById('battle-section').classList.add('hidden');
@@ -341,7 +340,54 @@
         });
 
         window.loginWithGoogle = () => signInWithPopup(auth, provider);
-        window.switchGoogleAccount = () => { if (myStudentId) remove(ref(db, 'online_players/' + myStudentId)); signOut(auth); };
+        window.switchGoogleAccount = () => {
+            if (myStudentId) remove(ref(db, 'online_players/' + myStudentId));
+            signOut(auth);
+        };
+
+        window.selectAvatar = (emoji, btnEl) => {
+            selectedNewAvatar = emoji;
+            document.querySelectorAll('.avatar-btn').forEach(b => {
+                b.classList.remove('border-indigo-600');
+                b.classList.add('border-gray-200');
+            });
+            btnEl.classList.remove('border-gray-200');
+            btnEl.classList.add('border-indigo-600');
+        };
+
+        window.createNewStudent = () => {
+            const nameInput = document.getElementById('new-student-name');
+            const name = nameInput.value.trim();
+            if (!name || !currentGoogleUser) return;
+            const newId = 'stu_' + Date.now();
+            set(ref(db, `users/${currentGoogleUser.uid}/students/${newId}`), {
+                name: name,
+                avatar: selectedNewAvatar,
+                rating: 1000
+            }).then(() => {
+                nameInput.value = '';
+            });
+        };
+
+        window.switchStudentProfile = () => {
+            if (myStudentId) remove(ref(db, 'online_players/' + myStudentId));
+            document.getElementById('battle-section').classList.add('hidden');
+            document.getElementById('student-select-section').classList.remove('hidden');
+        };
+
+        window.switchTab = (tab) => {
+            if (tab === 'lobby') {
+                document.getElementById('lobby-tab-content').classList.remove('hidden');
+                document.getElementById('leaderboard-tab-content').classList.add('hidden');
+                document.getElementById('tab-lobby-btn').className = "flex-1 pb-2 font-bold text-indigo-600 border-b-2 border-indigo-600 text-sm";
+                document.getElementById('tab-lead-btn').className = "flex-1 pb-2 font-semibold text-gray-400 text-sm";
+            } else {
+                document.getElementById('lobby-tab-content').classList.add('hidden');
+                document.getElementById('leaderboard-tab-content').classList.remove('hidden');
+                document.getElementById('tab-lead-btn').className = "flex-1 pb-2 font-bold text-indigo-600 border-b-2 border-indigo-600 text-sm";
+                document.getElementById('tab-lobby-btn').className = "flex-1 pb-2 font-semibold text-gray-400 text-sm";
+            }
+        };
 
         function showStudentSelector(user) {
             document.getElementById('google-login-section').classList.add('hidden');
@@ -357,7 +403,13 @@
                         const stu = students[stuId];
                         listEl.innerHTML += `
                             <div onclick="selectStudentAndEnterLobby('${stuId}', '${stu.name}', '${stu.avatar || '🧑‍🎓'}', ${stu.rating || 1000})" class="p-3 bg-white hover:bg-indigo-50 rounded-xl border-2 border-gray-200 flex justify-between items-center cursor-pointer shadow-sm">
-                                <div class="flex items-center space-x-3"><span class="text-2xl">${stu.avatar || '🧑‍🎓'}</span><div><p class="font-bold text-gray-800 text-sm">${stu.name}</p><p class="text-xs text-indigo-600 font-semibold">FIDE: ${stu.rating || 1000} ⭐</p></div></div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">${stu.avatar || '🧑‍🎓'}</span>
+                                    <div>
+                                        <p class="font-bold text-gray-800 text-sm">${stu.name}</p>
+                                        <p class="text-xs text-indigo-600 font-semibold">FIDE: ${stu.rating || 1000} ⭐</p>
+                                    </div>
+                                </div>
                                 <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">निवडा ➡️</span>
                             </div>`;
                     });
@@ -374,7 +426,7 @@
             document.getElementById('profile-rating').innerText = myRating;
 
             const onlineRef = ref(db, 'online_players/' + myStudentId);
-            set(onlineRef, { name: myName, avatar: myAvatar, rating: myRating, inMatch: false, stats: { math: 85, iq: 90, eng: 78, mar: 92 } });
+            set(onlineRef, { name: myName, avatar: myAvatar, rating: myRating, inMatch: false });
             onDisconnect(onlineRef).remove();
             listenToLobbyAndInvites();
         };
@@ -389,7 +441,9 @@
                     validKeys.forEach((id) => {
                         let player = data[id];
                         let isMe = (id === myStudentId);
-                        let actionHtml = isMe ? `<span class="text-emerald-600 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-lg">● तुम्ही</span>` : `<button onclick="openComparisonModal('${id}', '${player.name}', '${player.avatar || '👩‍🎓'}', ${player.rating || 1000})" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">📊 तुलना व आव्हान</button>`;
+                        let actionHtml = isMe 
+                            ? `<span class="text-emerald-600 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-lg">● तुम्ही</span>` 
+                            : `<button onclick="openComparisonModal('${id}', '${player.name}', '${player.avatar || '👩‍🎓'}', ${player.rating || 1000})" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition">📊 तुलना व आव्हान</button>`;
                         list.innerHTML += `<div class="p-3 bg-white rounded-xl shadow-sm border border-gray-100 flex justify-between items-center"><div class="flex items-center space-x-2.5"><span class="text-2xl">${player.avatar || '🧑‍🎓'}</span><div><span class="text-gray-800 block font-semibold text-sm">${player.name}</span><span class="text-xs text-gray-400">रेटिंग: ${player.rating || 1000} ⭐</span></div></div>${actionHtml}</div>`;
                     });
                 }
@@ -404,20 +458,25 @@
             });
         }
 
+        window.quickMatch = async () => {
+            const snap = await get(ref(db, 'online_players'));
+            const players = snap.val() || {};
+            const otherId = Object.keys(players).find(id => id !== myStudentId && players[id]?.name);
+            if (otherId) {
+                const opp = players[otherId];
+                startChallenge(otherId, opp.name, opp.avatar || '👩‍🎓', opp.rating || 1000);
+            } else {
+                alert("सध्या इतर कोणीही ऑनलाइन नाही. कृपया मित्राची प्रतीक्षा करा!");
+            }
+        };
+
         window.openComparisonModal = (targetId, targetName, targetAvatar, targetRating) => {
             document.getElementById('comp-p1-avatar').innerText = myAvatar;
             document.getElementById('comp-p1-name').innerText = myName;
             document.getElementById('comp-p1-rating').innerText = myRating + " ⭐";
-
             document.getElementById('comp-p2-avatar').innerText = targetAvatar;
             document.getElementById('comp-p2-name').innerText = targetName;
             document.getElementById('comp-p2-rating').innerText = targetRating + " ⭐";
-
-            document.getElementById('stat-math').innerText = "85% vs 75%";
-            document.getElementById('stat-iq').innerText = "90% vs 82%";
-            document.getElementById('stat-eng').innerText = "78% vs 85%";
-            document.getElementById('stat-mar').innerText = "92% vs 80%";
-
             document.getElementById('send-challenge-btn').onclick = () => startChallenge(targetId, targetName, targetAvatar, targetRating);
             document.getElementById('comparison-modal').classList.remove('hidden');
         };
@@ -429,17 +488,20 @@
             const freshQuestions = await generateFreshScholarshipQuestions();
             const matchId = 'match_' + Date.now();
             
-            const pIds = [myStudentId, targetId];
+            // IMPORTANT FIX: Use "" instead of null so Firebase keeps the keys
             const initialRoundState = {
                 currentQuestion: 0,
                 status: 'playing',
-                answers: { [myStudentId]: null, [targetId]: null },
+                answers: { [myStudentId]: "", [targetId]: "" },
                 scores: { [myStudentId]: 0, [targetId]: 0 }
             };
 
             set(ref(db, 'matches/' + matchId), {
                 questions: freshQuestions,
-                players: { [myStudentId]: { name: myName, avatar: myAvatar, rating: myRating }, [targetId]: { name: targetName, avatar: targetAvatar, rating: targetRating } },
+                players: {
+                    [myStudentId]: { name: myName, avatar: myAvatar, rating: myRating },
+                    [targetId]: { name: targetName, avatar: targetAvatar, rating: targetRating }
+                },
                 roundState: initialRoundState
             }).then(() => {
                 set(ref(db, 'invites/' + targetId), { matchId, fromId: myStudentId, fromName: myName, fromAvatar: myAvatar, fromRating: myRating });
@@ -449,26 +511,29 @@
 
         function enterMatch(matchId, oppId, oppName, oppAvatar, oppRating) {
             currentMatchId = matchId; opponentId = oppId; opponentName = oppName; opponentAvatar = oppAvatar; opponentRating = oppRating;
-            currentQIndex = 0; myScore = 0; oppScore = 0; matchQuestions = [];
-            
+            currentQIndex = 0; myScore = 0; oppScore = 0; matchQuestions = []; isMatchFinished = false;
+
             document.getElementById('battle-section').classList.add('hidden');
             document.getElementById('quiz-section').classList.remove('hidden');
-            document.getElementById('p1-name-label').innerText = myName; document.getElementById('p1-avatar-badge').innerText = myAvatar;
-            document.getElementById('p2-name-label').innerText = opponentName; document.getElementById('p2-avatar-badge').innerText = opponentAvatar;
+            document.getElementById('p1-name-label').innerText = myName;
+            document.getElementById('p1-avatar-badge').innerText = myAvatar;
+            document.getElementById('p2-name-label').innerText = opponentName;
+            document.getElementById('p2-avatar-badge').innerText = opponentAvatar;
 
             matchRefListener = onValue(ref(db, `matches/${matchId}`), (snapshot) => {
                 const matchData = snapshot.val();
-                if (!matchData) return;
-                
+                if (!matchData || isMatchFinished) return;
+
                 if (matchData.questions && matchQuestions.length === 0) {
                     matchQuestions = matchData.questions;
+                    startCountdownAndShowQuestion();
                 }
 
-                if (matchData.roundState) {
+                if (matchData.roundState && matchQuestions.length > 0) {
                     const rs = matchData.roundState;
                     const pKeys = Object.keys(matchData.players || {});
                     const otherId = pKeys.find(id => id !== myStudentId);
-                    
+
                     if (rs.scores) {
                         myScore = rs.scores[myStudentId] || 0;
                         oppScore = rs.scores[otherId] || 0;
@@ -476,41 +541,77 @@
                         document.getElementById('opp-score-display').innerText = oppScore;
                     }
 
-                    if (rs.currentQuestion !== undefined && rs.currentQuestion !== currentQIndex) {
-                        currentQIndex = rs.currentQuestion;
-                        if (currentQIndex < matchQuestions.length) {
-                            startCountdownAndShowQuestion();
+                    // Update opponent live status banner
+                    if (rs.answers && otherId) {
+                        const oppAns = rs.answers[otherId];
+                        const banner = document.getElementById('opp-status-banner');
+                        if (oppAns !== "" && oppAns !== undefined) {
+                            banner.innerText = `✅ ${opponentName} ने उत्तर दिले आहे!`;
+                            banner.className = "mb-3 text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
                         } else {
-                            showFinalResult();
+                            banner.innerText = `👀 ${opponentName} प्रश्न सोडवत आहे...`;
+                            banner.className = "mb-3 text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-amber-50 text-amber-700 border border-amber-200";
                         }
                     }
 
-                    // Check if both players answered current question
-                    if (rs.answers && otherId && rs.answers[myStudentId] !== undefined && rs.answers[otherId] !== undefined) {
-                        if (rs.status === 'playing' && myStudentId === pKeys[0]) {
-                            // Host triggers next round/question advance
-                            let nextQ = currentQIndex + 1;
-                            if (nextQ < matchQuestions.length) {
-                                update(ref(db, `matches/${matchId}/roundState`), {
-                                    currentQuestion: nextQ,
-                                    status: 'playing',
-                                    answers: { [myStudentId]: null, [otherId]: null }
-                                });
-                            } else {
-                                update(ref(db, `matches/${matchId}/roundState`), { status: 'finished' });
+                    // Handle match completion
+                    if (rs.status === 'finished' || rs.currentQuestion >= matchQuestions.length) {
+                        showFinalResult();
+                        return;
+                    }
+
+                    // Advance to next question if Firebase index changed
+                    if (rs.currentQuestion !== undefined && rs.currentQuestion !== currentQIndex) {
+                        currentQIndex = rs.currentQuestion;
+                        startCountdownAndShowQuestion();
+                        return;
+                    }
+
+                    // Check if BOTH players have submitted an answer (not "")
+                    if (rs.answers && otherId) {
+                        const myAns = rs.answers[myStudentId];
+                        const oppAns = rs.answers[otherId];
+                        if (myAns !== "" && myAns !== undefined && oppAns !== "" && oppAns !== undefined) {
+                            if (rs.status === 'playing' && myStudentId === pKeys[0]) {
+                                let nextQ = currentQIndex + 1;
+                                if (nextQ < matchQuestions.length) {
+                                    update(ref(db, `matches/${matchId}/roundState`), {
+                                        currentQuestion: nextQ,
+                                        status: 'playing',
+                                        answers: { [myStudentId]: "", [otherId]: "" }
+                                    });
+                                } else {
+                                    update(ref(db, `matches/${matchId}/roundState`), {
+                                        status: 'finished'
+                                    });
+                                }
                             }
                         }
                     }
                 }
             });
-
-            startCountdownAndShowQuestion();
         }
+
+        // Manual / timeout safety fallback if opponent disconnects
+        window.forceAdvanceRound = () => {
+            if (!currentMatchId || isMatchFinished) return;
+            let nextQ = currentQIndex + 1;
+            if (nextQ < matchQuestions.length) {
+                update(ref(db, `matches/${currentMatchId}/roundState`), {
+                    currentQuestion: nextQ,
+                    status: 'playing',
+                    answers: { [myStudentId]: "", [opponentId]: "" }
+                });
+            } else {
+                update(ref(db, `matches/${currentMatchId}/roundState`), {
+                    status: 'finished'
+                });
+            }
+        };
 
         function startCountdownAndShowQuestion() {
             clearInterval(timerInterval);
             hasAnsweredCurrentQ = false;
-
             document.getElementById('question-box').classList.add('hidden');
             document.getElementById('waiting-opponent-box').classList.add('hidden');
             document.getElementById('round-winner-box').classList.add('hidden');
@@ -541,6 +642,7 @@
         function renderQuestion() {
             if (!matchQuestions[currentQIndex]) return;
             const qObj = matchQuestions[currentQIndex];
+
             document.getElementById('q-counter').innerText = `प्रश्न ${currentQIndex + 1} / ${matchQuestions.length}`;
             document.getElementById('q-topic-badge').innerText = `📌 ${qObj.topic}`;
             document.getElementById('question-text').innerText = qObj.q;
@@ -555,7 +657,6 @@
                 container.appendChild(btn);
             });
 
-            // Start 60s Timer for this question
             timeLeft = QUESTION_TIME_LIMIT;
             document.getElementById('timer-display').innerText = timeLeft + 's';
             document.getElementById('timer-badge').className = "bg-indigo-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow flex items-center space-x-1 shrink-0 mx-2";
@@ -570,8 +671,10 @@
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
                     if (!hasAnsweredCurrentQ) {
-                        submitAnswer(-1); // Time out / incorrect
+                        submitAnswer(-1);
                     }
+                    // Force advance if opponent timed out too
+                    setTimeout(() => forceAdvanceRound(), 1500);
                 }
             }, 1000);
         }
@@ -588,7 +691,6 @@
             }
             document.getElementById('my-score-display').innerText = myScore;
 
-            // Disable all options
             const btns = document.querySelectorAll('#options-container button');
             btns.forEach((b, idx) => {
                 b.disabled = true;
@@ -596,32 +698,58 @@
                 else if (idx === selectedIndex) b.classList.add('bg-rose-100', 'border-rose-500');
             });
 
-            // Show waiting for opponent message
             document.getElementById('question-box').classList.add('hidden');
             document.getElementById('waiting-opponent-box').classList.remove('hidden');
 
-            // Push answer and score to Firebase
             update(ref(db, `matches/${currentMatchId}/roundState/answers`), { [myStudentId]: selectedIndex });
             update(ref(db, `matches/${currentMatchId}/roundState/scores`), { [myStudentId]: myScore });
         };
 
         function showFinalResult() {
+            if (isMatchFinished) return;
+            isMatchFinished = true;
             clearInterval(timerInterval);
+
             document.getElementById('countdown-screen').classList.add('hidden');
             document.getElementById('question-box').classList.add('hidden');
             document.getElementById('waiting-opponent-box').classList.add('hidden');
             document.getElementById('round-winner-box').classList.add('hidden');
+            document.getElementById('opp-status-banner').classList.add('hidden');
             document.getElementById('result-box').classList.remove('hidden');
 
-            document.getElementById('winner-banner').innerText = myScore > oppScore ? `🏆 अभिनंदन ${myName}!` : (myScore === oppScore ? "🤝 बरोबरीचा सामना!" : "💪 चांगला प्रयत्न!");
-            document.getElementById('final-score-text').innerText = `${myName}: ${myScore} गुण | ${opponentName}: ${oppScore} गुण`;
+            document.getElementById('winner-banner').innerText = myScore > oppScore 
+                ? `🏆 अभिनंदन ${myName}!` 
+                : (myScore === oppScore ? "🤝 बरोबरीचा सामना!" : "💪 चांगला प्रयत्न!");
+            document.getElementById('final-score-text').innerText = `${myName}: ${myScore} गुण | ${opponentName || 'प्रतिस्पर्धी'}: ${oppScore} गुण`;
             document.getElementById('post-quiz-ad-box').classList.remove('hidden');
-            
-            setTimeout(() => {
-                document.getElementById('return-lobby-btn').disabled = false;
-                document.getElementById('return-lobby-btn').innerText = "लॉबीमध्ये परत जा 🏠";
-                document.getElementById('return-lobby-btn').className = "w-full bg-indigo-600 text-white font-bold py-3.5 rounded-xl shadow-lg cursor-pointer";
-            }, 60000);
+
+            // Trigger Google AdSense Ad Push
+            try {
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (e) {
+                console.error("AdSense load error:", e);
+            }
+
+            // Live 60-second countdown for the Ad & Report screen
+            let adTimeLeft = 60;
+            const adTimerLabel = document.getElementById('ad-timer-label');
+            const returnBtn = document.getElementById('return-lobby-btn');
+
+            const adCountdown = setInterval(() => {
+                adTimeLeft--;
+                if (adTimerLabel) adTimerLabel.innerText = `⏳ ${adTimeLeft}s`;
+                if (returnBtn && adTimeLeft > 0) {
+                    returnBtn.innerText = `📊 रिपोर्ट जनरेट होत आहे, प्रतीक्षा करा (${adTimeLeft}s)`;
+                }
+                if (adTimeLeft <= 0) {
+                    clearInterval(adCountdown);
+                    if (returnBtn) {
+                        returnBtn.disabled = false;
+                        returnBtn.innerText = "लॉबीमध्ये परत जा 🏠";
+                        returnBtn.className = "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-lg cursor-pointer transition";
+                    }
+                }
+            }, 1000);
         }
 
         window.returnToLobby = () => {
